@@ -640,5 +640,42 @@
       "pgp_signature": null
     },
     "description": "A mega menu for the storefront, built and edited from the admin: panels with columns, sub-categories, tabs, HTML, category images, products and banners, icons from Main Core's isolated libraries or uploads, badges and schedules, preview, an import of the Ves Mega Menu and a switch per store view. No Bootstrap dependency."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_GoogleTagManager",
+    "slug": "google-tag-manager",
+    "title": "Google Tag Manager",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-10-25",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-google-tag-manager",
+      "docs": "https://github.com/smcstylus/magento2-google-tag-manager#readme",
+      "changelog": "https://github.com/smcstylus/magento2-google-tag-manager/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-price-tag-3-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "GTM and ecommerce tracking for Magento 2 with explicit consent integration and lightweight storefront events."
   }
 ]
