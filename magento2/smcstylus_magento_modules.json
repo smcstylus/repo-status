@@ -781,7 +781,7 @@
       "changelog": "https://github.com/smcstylus/magento2-google-captcha/blob/main/CHANGELOG.md"
     },
     "assets": {
-      "icon_class": "ri-shield-check-line"
+      "icon_class": "ri-robot-2-line"
     },
     "security": {
       "checksum_sha256": null,
