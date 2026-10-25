@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - WebP 1.0.1: the custom cwebp binary is read only from env.php; encoder setting and server status.
 - Main Core 1.10.1: installed modules declare their own icon in composer.json.
 - WebP 1.0.2: distinct admin icon `ri-image-line`.
+- WebP 1.0.3: the module provides the gallery view model argument, so a theme works without it.
 
 ### Added
 - Google Captcha 1.0.0 with robot icon, compatibility metadata and documentation links.
