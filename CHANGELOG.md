@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - Add Google Tag Manager 1.0.0 with consent integration, ecommerce events and queued server delivery.
+- GeoIP Redirect 1.0.0: independent MaxMind country redirects, MMDB updates and aggregate statistics, with a Remix earth icon.
+- WebP 1.0.0: WebP twins for media images served through `<picture>`, converted out of band by cron (system or pinned cwebp, GD fallback).
+
+### Changed
+- Main Core 1.10.0: shared media path guard, WebP converter, process runner, managed binary and bounded job services.
 
 ## [1.0.0] - 2026-10-25
 
