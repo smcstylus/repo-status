@@ -720,9 +720,9 @@
     "module": "SMCstylus_Webp",
     "slug": "webp",
     "title": "WebP",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "license": "MIT",
-    "release_date": "2026-10-25",
+    "release_date": "2026-10-26",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -744,12 +744,49 @@
       "changelog": "https://github.com/smcstylus/magento2-webp/blob/main/CHANGELOG.md"
     },
     "assets": {
-      "icon_class": "ri-image-2-line"
+      "icon_class": "ri-image-line"
     },
     "security": {
       "checksum_sha256": null,
       "pgp_signature": null
     },
     "description": "Serves the images of pub/media as WebP through a picture element, converted by a background job so that no page is slowed down, with the original image kept as the fallback."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_GoogleCaptcha",
+    "slug": "google-captcha",
+    "title": "Google Captcha",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-10-26",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-google-captcha",
+      "docs": "https://github.com/smcstylus/magento2-google-captcha#readme",
+      "changelog": "https://github.com/smcstylus/magento2-google-captcha/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-shield-check-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Google reCAPTCHA protection for Magento forms, checkout and custom endpoints."
   }
 ]

@@ -10,8 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - GeoIP Redirect and Google Tag Manager 1.0.1 declare installed-module icons in Composer metadata.
 - WebP 1.0.1: the custom cwebp binary is read only from env.php; encoder setting and server status.
 - Main Core 1.10.1: installed modules declare their own icon in composer.json.
+- WebP 1.0.2: distinct admin icon `ri-image-line`.
 
 ### Added
+- Google Captcha 1.0.0 with shield icon, compatibility metadata and documentation links.
 - Add Google Tag Manager 1.0.0 with consent integration, ecommerce events and queued server delivery.
 - GeoIP Redirect 1.0.0: independent MaxMind country redirects, MMDB updates and aggregate statistics, with a Remix earth icon.
 - WebP 1.0.0: WebP twins for media images served through `<picture>`, converted out of band by cron (system or pinned cwebp, GD fallback).
