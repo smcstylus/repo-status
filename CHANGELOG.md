@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Main Core 1.11.0 (alphabetical, grouped SMCstylus configuration tab); configuration labels without the "SMCstylus" prefix: Blog on Steroids 3.50.8, Company Name Normalizer 1.1.7, CSP Manager 1.0.1, Google Captcha 1.0.1, Google Tag Manager 1.0.2, Guest VAT Checkout 1.2.7, Mega Menu 1.0.1, Postcode Normalizer 1.0.5, WebP 1.0.5.
 - GeoIP Redirect and Google Tag Manager 1.0.1 declare installed-module icons in Composer metadata.
 - WebP 1.0.1: the custom cwebp binary is read only from env.php; encoder setting and server status.
 - Main Core 1.10.1: installed modules declare their own icon in composer.json.
