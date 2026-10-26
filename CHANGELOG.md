@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Main Core 1.10.1: installed modules declare their own icon in composer.json.
 - WebP 1.0.2: distinct admin icon `ri-image-line`.
 - WebP 1.0.3: the module provides the gallery view model argument, so a theme works without it.
+- WebP 1.0.4: WebP keys in configurable and swatch image JSON; `convert --path --limit` queues at most N files.
 
 ### Added
 - Google Captcha 1.0.0 with robot icon, compatibility metadata and documentation links.
