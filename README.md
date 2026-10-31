@@ -92,6 +92,14 @@ scripts/update-registry.py --modules-dir /path/to/SMCstylus/modules           # 
 
 A new module is added by hand once (one object as above); after that the script keeps it current.
 
+## Links
+
+- Repository: <https://github.com/smcstylus/repo-status>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Issues: <https://github.com/smcstylus/repo-status/issues>
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
+
+© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
