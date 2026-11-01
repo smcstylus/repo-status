@@ -831,9 +831,9 @@
     "module": "SMCstylus_CronManager",
     "slug": "cron-manager",
     "title": "Cron Manager",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
-    "release_date": "2026-10-29",
+    "release_date": "2026-11-01",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -942,7 +942,7 @@
     "module": "SMCstylus_JsBundler",
     "slug": "js-bundler",
     "title": "JS Bundler",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "license": "MIT",
     "release_date": "2026-11-01",
     "magento": {
@@ -1045,5 +1045,42 @@
       "pgp_signature": null
     },
     "description": "Feature icons on product pages driven by Yes/No attributes: per-store name, picture, order and visibility, library icon, SVG or image with Generate PNG, a widget by SKU or product ID, and JSON import and export."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_JsGuard",
+    "slug": "js-guard",
+    "title": "JS Guard",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-01",
+    "magento": {
+      "min": "2.4.6-p6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.19.0"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-js-guard",
+      "docs": "https://github.com/smcstylus/magento2-js-guard#readme",
+      "changelog": "https://github.com/smcstylus/magento2-js-guard/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-shield-check-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Anti-Magecart guard for storefront JavaScript: checksums the scripts and the places a script can be injected, alerts on change and restores the good copy."
   }
 ]
