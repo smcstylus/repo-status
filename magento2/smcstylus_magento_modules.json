@@ -905,7 +905,7 @@
     "module": "SMCstylus_ProductAttachments",
     "slug": "product-attachments",
     "title": "Product Attachments",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "license": "MIT",
     "release_date": "2026-11-01",
     "magento": {
