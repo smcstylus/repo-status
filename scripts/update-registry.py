@@ -11,7 +11,10 @@
 #
 #   update-registry.py --modules-dir <dir with SMCstylus module repos> [--registry <json>] [--check]
 #
-# --check prints the drift and exits 1 when the registry is behind, without writing anything.
+# Module folders (registration.php + composer.json of type magento2-module) missing from the registry are
+# appended: with the full entry from <modules-dir>/MainCore/etc/smcstylus_magento_modules.json when it lists
+# them, else built from composer.json (with a warning, the curated fields then need filling by hand).
+# --check prints the drift (updates and "missing <Module>") and exits 1 when the registry is behind, without writing anything.
 
 import argparse
 import json
@@ -56,6 +59,19 @@ def merge(registry_entry: dict, fresh: dict) -> list:
     return changed
 
 
+def new_modules(modules_dir: Path, known: set) -> list:
+    """Module folders in `modules_dir` that are not in the registry yet, as (module, composer dict)."""
+    found = []
+    for folder in sorted(p for p in modules_dir.iterdir() if p.is_dir()):
+        module = f"SMCstylus_{folder.name}"
+        if module in known or not (folder / "registration.php").is_file() or not (folder / "composer.json").is_file():
+            continue
+        composer = json.loads((folder / "composer.json").read_text(encoding="utf-8"))
+        if composer.get("type") == "magento2-module":
+            found.append((module, composer))
+    return found
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--modules-dir", required=True, type=Path, help="directory holding one folder per SMCstylus module")
@@ -82,6 +98,21 @@ def main() -> int:
             drift += 1
             print(f"update {module}: {', '.join(changed)} -> {entry['version']} ({entry.get('release_date')})")
 
+    source = {}
+    maincore = args.modules_dir / "MainCore" / "etc" / "smcstylus_magento_modules.json"
+    if maincore.is_file():
+        source = {e.get("module"): e for e in json.loads(maincore.read_text(encoding="utf-8"))}
+    for module, composer in new_modules(args.modules_dir, {e.get("module") for e in registry}):
+        drift += 1
+        print(f"missing {module}")
+        if args.check:
+            continue
+        if module in source:
+            registry.append(source[module])
+        else:
+            print(f"warning {module}: not in MainCore's registry, entry built from composer.json only (fill slug, title, license, icon, description by hand)", file=sys.stderr)
+            registry.append({"vendor": "SMCstylus", "module": module, **composer_entry(composer)})
+
     if args.check:
         print(f"{drift} entr{'y' if drift == 1 else 'ies'} behind" if drift else "registry up to date")
         return 1 if drift else 0
@@ -98,6 +129,15 @@ def _selfcheck() -> None:
     assert merge(entry, fresh) == ["version", "release_date", "magento"]
     assert entry["magento"] == {"min": "2.4.6", "maxTested": "2.4.6-p15", "edition": ["CE"]}  # edition kept
     assert entry["title"] == "X" and merge(entry, fresh) == []  # idempotent, curated fields untouched
+    # a module folder missing from the registry is reported
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        for name, typ in (("A", "magento2-module"), ("B", "library")):
+            (Path(d) / name).mkdir()
+            (Path(d) / name / "registration.php").write_text("<?php")
+            (Path(d) / name / "composer.json").write_text(json.dumps({"type": typ, "version": "1.0.0"}))
+        assert [m for m, _ in new_modules(Path(d), {"SMCstylus_X"})] == ["SMCstylus_A"]
+        assert new_modules(Path(d), {"SMCstylus_A"}) == []
 
 
 if __name__ == "__main__":
