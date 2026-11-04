@@ -1123,8 +1123,8 @@
   {
     "vendor": "SMCstylus",
     "module": "SMCstylus_Dashboard",
-    "version": "1.7.0",
-    "release_date": "2026-11-02",
+    "version": "1.8.0",
+    "release_date": "2026-11-04",
     "php": {
       "min": "8.1",
       "maxTested": "8.1"
