@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - Gallery 1.0.0 with localized album URLs, secure media uploads, CMS widgets and cache-friendly rendering.
 - Gallery 1.1.0 (admin grids, one form for all Store Views, multiple upload) and Main Core 1.30.4 (styled file inputs on SMCstylus pages).
+- Main Core 1.30.5: module tabs and page buttons on one row.
 - Google Captcha 1.0.0 with robot icon, compatibility metadata and documentation links.
 - Add Google Tag Manager 1.0.0 with consent integration, ecommerce events and queued server delivery.
 - GeoIP Redirect 1.0.0: independent MaxMind country redirects, MMDB updates and aggregate statistics, with a Remix earth icon.
