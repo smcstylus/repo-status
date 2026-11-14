@@ -1585,5 +1585,43 @@
       "pgp_signature": null
     },
     "description": "Stops PayPal Braintree's \"locations.each is not a function\" error on the Stores > Configuration pages of the admin (Braintree 4.4.0 – 4.8.0, Magento 2.4.5 – 2.4.9), without copying or changing Braintree's files. Payments are not touched."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_Gallery",
+    "slug": "gallery",
+    "title": "Gallery",
+    "version": "1.0.0",
+    "license": "MIT",
+    "release_date": "2026-11-14",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.30.3",
+      "SMCstylus_Slider>=1.0.2"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-gallery",
+      "docs": "https://github.com/smcstylus/magento2-gallery#readme",
+      "changelog": "https://github.com/smcstylus/magento2-gallery/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-gallery-line"
+    },
+    "security": {
+      "checksum_sha256": null,
+      "pgp_signature": null
+    },
+    "description": "Localized image and video albums with one URL prefix and album URL key per Store View, a shared media library, SMCstylus Slider rendering and targeted Magento cache invalidation."
   }
 ]

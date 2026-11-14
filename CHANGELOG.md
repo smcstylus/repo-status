@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - WebP 1.0.4: WebP keys in configurable and swatch image JSON; `convert --path --limit` queues at most N files.
 
 ### Added
+- Gallery 1.0.0 with localized album URLs, secure media uploads, CMS widgets and cache-friendly rendering.
 - Google Captcha 1.0.0 with robot icon, compatibility metadata and documentation links.
 - Add Google Tag Manager 1.0.0 with consent integration, ecommerce events and queued server delivery.
 - GeoIP Redirect 1.0.0: independent MaxMind country redirects, MMDB updates and aggregate statistics, with a Remix earth icon.
