@@ -1554,9 +1554,9 @@
     "module": "SMCstylus_BraintreeConfigFix",
     "slug": "braintree-config-fix",
     "title": "Braintree Config Fix",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
-    "release_date": "2026-11-13",
+    "release_date": "2026-11-16",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
