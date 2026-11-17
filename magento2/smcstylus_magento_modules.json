@@ -1147,9 +1147,9 @@
     "module": "SMCstylus_Rma",
     "slug": "rma",
     "title": "RMA",
-    "version": "1.2.1",
+    "version": "1.3.0",
     "license": "MIT",
-    "release_date": "2026-11-14",
+    "release_date": "2026-11-17",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -1623,5 +1623,38 @@
       "pgp_signature": null
     },
     "description": "Image and video albums for the storefront, with a title, address and texts per Store View, a shared image library with multiple upload, admin grids that show where each album is published, SMCstylus Slider album pages and targeted cache invalidation."
+  },
+  {
+    "vendor": "SMCstylus",
+    "module": "SMCstylus_ContactSubjects",
+    "slug": "contact-subjects",
+    "title": "Contact Subjects",
+    "version": "1.0.1",
+    "license": "MIT",
+    "release_date": "2026-11-17",
+    "magento": {
+      "min": "2.4.6",
+      "maxTested": "2.4.6-p15",
+      "edition": [
+        "CE",
+        "EE"
+      ]
+    },
+    "php": {
+      "min": "8.1",
+      "maxTested": "8.1"
+    },
+    "requires": [
+      "SMCstylus_MainCore>=1.8.4"
+    ],
+    "urls": {
+      "repository": "https://github.com/smcstylus/magento2-contact-subjects",
+      "docs": "https://github.com/smcstylus/magento2-contact-subjects#readme",
+      "changelog": "https://github.com/smcstylus/magento2-contact-subjects/blob/main/CHANGELOG.md"
+    },
+    "assets": {
+      "icon_class": "ri-mail-send-line"
+    },
+    "description": "Required allowlisted contact subjects, included in the native contact email, and signed-in customer address telephone for integrated contact forms."
   }
 ]
