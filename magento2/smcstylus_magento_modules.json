@@ -4,7 +4,7 @@
     "module": "SMCstylus_MainCore",
     "slug": "main-core",
     "title": "Main Core",
-    "version": "1.30.6",
+    "version": "1.31.0",
     "license": "MIT",
     "release_date": "2026-11-16",
     "magento": {
@@ -794,9 +794,9 @@
     "module": "SMCstylus_NewsletterCoupon",
     "slug": "newsletter-coupon",
     "title": "Newsletter Coupon",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "license": "MIT",
-    "release_date": "2026-11-14",
+    "release_date": "2026-11-17",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -810,7 +810,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.30.5"
+      "SMCstylus_MainCore>=1.31.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-newsletter-coupon",
@@ -905,9 +905,9 @@
     "module": "SMCstylus_ProductAttachments",
     "slug": "product-attachments",
     "title": "Product Attachments",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "license": "MIT",
-    "release_date": "2026-11-14",
+    "release_date": "2026-11-17",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -1258,9 +1258,9 @@
     "module": "SMCstylus_Reviews",
     "slug": "reviews",
     "title": "Reviews",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "license": "MIT",
-    "release_date": "2026-11-14",
+    "release_date": "2026-11-17",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
@@ -1274,7 +1274,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.30.5"
+      "SMCstylus_MainCore>=1.31.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-reviews",
@@ -1629,7 +1629,7 @@
     "module": "SMCstylus_ContactSubjects",
     "slug": "contact-subjects",
     "title": "Contact Subjects",
-    "version": "1.0.1",
+    "version": "1.2.0",
     "license": "MIT",
     "release_date": "2026-11-17",
     "magento": {
@@ -1645,7 +1645,7 @@
       "maxTested": "8.1"
     },
     "requires": [
-      "SMCstylus_MainCore>=1.8.4"
+      "SMCstylus_MainCore>=1.31.0"
     ],
     "urls": {
       "repository": "https://github.com/smcstylus/magento2-contact-subjects",
