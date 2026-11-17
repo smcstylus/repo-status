@@ -794,7 +794,7 @@
     "module": "SMCstylus_NewsletterCoupon",
     "slug": "newsletter-coupon",
     "title": "Newsletter Coupon",
-    "version": "1.8.0",
+    "version": "1.8.1",
     "license": "MIT",
     "release_date": "2026-11-17",
     "magento": {
@@ -1517,9 +1517,9 @@
     "module": "SMCstylus_ShopFilters",
     "slug": "shop-filters",
     "title": "Shop Filters",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
-    "release_date": "2026-11-12",
+    "release_date": "2026-11-17",
     "magento": {
       "min": "2.4.6",
       "maxTested": "2.4.6-p15",
