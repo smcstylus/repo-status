@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Register Product Shortcodes 1.3.0.
+
+### Changed
 - Register Contact Subjects 1.0.1 and RMA 1.3.0 for the customer account release.
 
 ### Changed
