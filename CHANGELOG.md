@@ -6,7 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `scripts/update-registry.py`: an exclusions file (`registry-exclude.txt` in the modules directory, or
+  `--exclude-file`) for the modules that are never listed; they are removed when present and never added.
+
 ### Changed
+- A module that is not public is no longer listed.
 - Register Product Search 1.2.0.
 - Register SEO Lite 1.11.0 and Product Shortcodes 1.4.0.
 - Register Google Tag Manager 1.5.0.

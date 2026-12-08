@@ -9,12 +9,16 @@
 # Only the fields a release changes are synced (version, release_date, magento, php, requires, urls);
 # the curated fields (title, slug, description, assets, security) are left as they are in the registry.
 #
-#   update-registry.py --modules-dir <dir with SMCstylus module repos> [--registry <json>] [--check]
+#   update-registry.py --modules-dir <dir with SMCstylus module repos> [--registry <json>] [--exclude-file <txt>] [--check]
 #
 # Module folders (registration.php + composer.json of type magento2-module) missing from the registry are
 # appended: with the full entry from <modules-dir>/MainCore/etc/smcstylus_magento_modules.json when it lists
 # them, else built from composer.json (with a warning, the curated fields then need filling by hand).
-# --check prints the drift (updates and "missing <Module>") and exits 1 when the registry is behind, without writing anything.
+# Modules that must not be listed publicly are named in an exclusions file kept next to the module folders, outside
+# any public repository (default <modules-dir>/registry-exclude.txt; one module name or slug per line, # comments):
+# they are removed from the registry when present and never added.
+# --check prints the drift (updates, "missing <Module>", "remove <Module>") and exits 1 when the registry is behind,
+# without writing anything.
 
 import argparse
 import json
@@ -59,6 +63,18 @@ def merge(registry_entry: dict, fresh: dict) -> list:
     return changed
 
 
+def load_excluded(path: Path) -> set:
+    """Module names or slugs of the exclusions file; an absent file excludes nothing."""
+    if not path.is_file():
+        return set()
+    lines = (line.split("#", 1)[0].strip() for line in path.read_text(encoding="utf-8").splitlines())
+    return {line for line in lines if line}
+
+
+def is_excluded(entry: dict, excluded: set) -> bool:
+    return entry.get("module") in excluded or entry.get("slug") in excluded
+
+
 def new_modules(modules_dir: Path, known: set) -> list:
     """Module folders in `modules_dir` that are not in the registry yet, as (module, composer dict)."""
     found = []
@@ -76,8 +92,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--modules-dir", required=True, type=Path, help="directory holding one folder per SMCstylus module")
     ap.add_argument("--registry", type=Path, default=Path(__file__).resolve().parent.parent / "magento2" / "smcstylus_magento_modules.json")
+    ap.add_argument("--exclude-file", type=Path, help="modules never listed (default <modules-dir>/registry-exclude.txt)")
     ap.add_argument("--check", action="store_true", help="report drift only, exit 1 when the registry is behind")
     args = ap.parse_args()
+    excluded = load_excluded(args.exclude_file or args.modules_dir / "registry-exclude.txt")
 
     registry = json.loads(args.registry.read_text(encoding="utf-8"))
     if not isinstance(registry, list):
@@ -85,6 +103,10 @@ def main() -> int:
         return 2
 
     drift = 0
+    for entry in [e for e in registry if is_excluded(e, excluded)]:
+        drift += 1
+        print(f"remove {entry.get('module')}: excluded")
+        registry.remove(entry)
     for entry in registry:
         module = entry.get("module", "")
         folder = args.modules_dir / module.split("_", 1)[-1]
@@ -102,7 +124,9 @@ def main() -> int:
     maincore = args.modules_dir / "MainCore" / "etc" / "smcstylus_magento_modules.json"
     if maincore.is_file():
         source = {e.get("module"): e for e in json.loads(maincore.read_text(encoding="utf-8"))}
-    for module, composer in new_modules(args.modules_dir, {e.get("module") for e in registry}):
+    for module, composer in new_modules(args.modules_dir, {e.get("module") for e in registry} | excluded):
+        if source.get(module, {}).get("slug") in excluded:
+            continue
         drift += 1
         print(f"missing {module}")
         if args.check:
@@ -138,6 +162,13 @@ def _selfcheck() -> None:
             (Path(d) / name / "composer.json").write_text(json.dumps({"type": typ, "version": "1.0.0"}))
         assert [m for m, _ in new_modules(Path(d), {"SMCstylus_X"})] == ["SMCstylus_A"]
         assert new_modules(Path(d), {"SMCstylus_A"}) == []
+        # the exclusions file: module names or slugs, comments and blank lines ignored
+        (Path(d) / "x.txt").write_text("# private\nSMCstylus_A\n\nsecret-slug  # by slug\n")
+        excluded = load_excluded(Path(d) / "x.txt")
+        assert excluded == {"SMCstylus_A", "secret-slug"} and load_excluded(Path(d) / "none.txt") == set()
+        assert is_excluded({"module": "SMCstylus_A"}, excluded) and is_excluded({"module": "SMCstylus_B", "slug": "secret-slug"}, excluded)
+        assert not is_excluded({"module": "SMCstylus_X", "slug": "x"}, excluded)
+        assert new_modules(Path(d), {"SMCstylus_X"} | excluded) == []  # an excluded folder is never added
 
 
 if __name__ == "__main__":

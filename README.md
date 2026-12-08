@@ -90,7 +90,11 @@ scripts/update-registry.py --modules-dir /path/to/SMCstylus/modules --check   # 
 scripts/update-registry.py --modules-dir /path/to/SMCstylus/modules           # write the registry
 ```
 
-A new module is added by hand once (one object as above); after that the script keeps it current.
+A module folder missing from the registry is added, with its entry from Main Core's registry when it is there.
+Modules that must not be listed publicly go in an exclusions file next to the module folders, outside any
+public repository: `registry-exclude.txt` in the modules directory (or `--exclude-file <path>`), one module name
+(`SMCstylus_Example`) or slug per line, `#` for comments. They are removed from the registry when present and
+never added.
 
 ## Links
 
