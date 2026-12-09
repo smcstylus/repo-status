@@ -72,7 +72,7 @@ Raw URL of the Magento registry:
 Main Core 1.9.0 reads the registry in this order and stops at the first that works:
 
 1. its local copy when it is less than 15 minutes old (`var/smcstylus/maincore/plugin_feed.json`),
-2. this repository (raw URL above), then the mirror on smcstylus.com,
+2. this repository (raw URL above), then the mirror on www.smcstylus.com,
 3. the local copy whatever its age (offline, firewall, GitHub outage),
 4. the snapshot bundled with the Main Core release.
 
@@ -106,4 +106,4 @@ never added.
 
 MIT. See [LICENSE](LICENSE).
 
-© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+© Mihai-Călin SIMION · smcstylus@gmail.com · [www.smcstylus.com](https://www.smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)

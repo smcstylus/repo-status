@@ -4,13 +4,14 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-09
 
 ### Added
 - `scripts/update-registry.py`: an exclusions file (`registry-exclude.txt` in the modules directory, or
   `--exclude-file`) for the modules that are never listed; they are removed when present and never added.
 
 ### Changed
+- Author identity and contact details (name Mihai-Călin SIMION, smcstylus@gmail.com, www.smcstylus.com); single author.
 - Register the identity patch releases of the 45 public Magento modules and Main Core 1.32.1 (version and release date).
 - A module that is not public is no longer listed.
 - Register Product Search 1.2.0.
