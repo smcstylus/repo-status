@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `--exclude-file`) for the modules that are never listed; they are removed when present and never added.
 
 ### Changed
+- Register the identity patch releases of the 45 public Magento modules and Main Core 1.32.1 (version and release date).
 - A module that is not public is no longer listed.
 - Register Product Search 1.2.0.
 - Register SEO Lite 1.11.0 and Product Shortcodes 1.4.0.
